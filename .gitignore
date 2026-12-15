@@ -1,0 +1,9 @@
+/bin/
+/dist/
+/pixeltwin
+/pixeltwin.exe
+pixeltwin-index.json
+*.test
+*.out
+coverage.*
+.DS_Store
