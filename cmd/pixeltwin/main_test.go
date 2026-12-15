@@ -97,7 +97,9 @@ func TestIndexThenGroups(t *testing.T) {
 		t.Errorf("groups markdown: %d\n%s", code, out)
 	}
 	code, out, _ = runCLI(t, "groups", "-format", "json", "-min-size", "6", dir)
-	var doc struct{ Groups []struct{ Members []struct{ Path string } } }
+	var doc struct {
+		Groups []struct{ Members []struct{ Path string } }
+	}
 	if code != 0 || json.Unmarshal([]byte(out), &doc) != nil || len(doc.Groups) != 1 || len(doc.Groups[0].Members) != 6 {
 		t.Errorf("groups json: %d %s", code, out)
 	}
@@ -152,7 +154,9 @@ func TestServe(t *testing.T) {
 
 	var out, errb bytes.Buffer
 	done := make(chan int, 1)
-	go func() { done <- run([]string{"serve", "-demo", "-addr", "127.0.0.1:0", "-token", "t0k", "-poll", "-1s"}, &out, &errb) }()
+	go func() {
+		done <- run([]string{"serve", "-demo", "-addr", "127.0.0.1:0", "-token", "t0k", "-poll", "-1s"}, &out, &errb)
+	}()
 	var addr string
 	select {
 	case addr = <-addrc:

@@ -72,7 +72,7 @@ func runServe(args []string, stdout, stderr io.Writer) error {
 		root = tmp
 	case !*demo && len(pos) == 1:
 		root = pos[0]
-		fi, err := os.Stat(root)
+		fi, err := os.Stat(root) // #nosec G703 -- the user names the directory to serve
 		if err != nil {
 			return err
 		}
