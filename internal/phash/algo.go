@@ -50,7 +50,7 @@ func (a Algo) DefaultThreshold() int {
 	case DHash:
 		return 12
 	case Combined:
-		return 32
+		return 40
 	}
 	return 12
 }
