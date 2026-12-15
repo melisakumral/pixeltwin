@@ -88,7 +88,7 @@ func ThumbnailJPEG(img image.Image, maxSide, quality int, bg color.RGBA) ([]byte
 			continue
 		}
 		inv := 255 - a
-		t.Pix[i] = uint8(uint32(t.Pix[i]) + uint32(bg.R)*inv/255)   // #nosec G115 -- premultiplied sum stays within 255
+		t.Pix[i] = uint8(uint32(t.Pix[i]) + uint32(bg.R)*inv/255)     // #nosec G115 -- premultiplied sum stays within 255
 		t.Pix[i+1] = uint8(uint32(t.Pix[i+1]) + uint32(bg.G)*inv/255) // #nosec G115 -- as above
 		t.Pix[i+2] = uint8(uint32(t.Pix[i+2]) + uint32(bg.B)*inv/255) // #nosec G115 -- as above
 		t.Pix[i+3] = 255
