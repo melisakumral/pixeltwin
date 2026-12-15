@@ -35,7 +35,7 @@ func Compare(a, b Side, algo phash.Algo, threshold int) Comparison {
 	c.Twins = d <= threshold
 	switch {
 	case d == 0:
-		c.Verdict = "identical fingerprints"
+		c.Verdict = fmt.Sprintf("identical %s fingerprints", algo)
 	case c.Twins:
 		c.Verdict = fmt.Sprintf("twins: %s distance %d is within %d", algo, d, threshold)
 	case d <= 2*threshold:
