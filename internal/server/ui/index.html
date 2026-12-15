@@ -1,1 +1,156 @@
-<!doctype html><title>pixeltwin</title>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>pixeltwin</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="starmap.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="stars s1"></div><div class="stars s2"></div><div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div></div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/overview" aria-label="pixeltwin overview">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8be0"/><stop offset="1" stop-color="#b06bff"/></linearGradient>
+            <linearGradient id="lg-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#8a6bff"/></linearGradient>
+          </defs>
+          <circle cx="18" cy="24" r="12" fill="none" stroke="url(#lg-a)" stroke-width="3.2"/>
+          <circle cx="30" cy="24" r="12" fill="none" stroke="url(#lg-b)" stroke-width="3.2"/>
+          <path d="M24 17.5l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6z" fill="#fff6d8"/>
+        </svg>
+        <span class="wordmark">pixel<b>twin</b></span>
+      </a>
+
+      <nav class="nav" aria-label="Pages">
+        <a href="#/overview" data-route="overview">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#/starmap" data-route="starmap">
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.1 6.4L20.5 12l-6.4 2.1L12 20.5l-2.1-6.4L3.5 12l6.4-2.6z"/><circle cx="19" cy="5" r="1.2"/><circle cx="5" cy="19" r="1"/></svg>
+          <span>Star map</span>
+        </a>
+        <a href="#/groups" data-route="groups">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="11" height="12.5" rx="2"/><path d="M7.5 5h11a2 2 0 0 1 2 2v10"/><circle cx="9" cy="14" r="2.2"/></svg>
+          <span>Groups</span><em class="count" id="nav-groups">0</em>
+        </a>
+        <a href="#/compare" data-route="compare">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/><path d="M7 12h10"/></svg>
+          <span>Compare</span>
+        </a>
+        <a href="#/settings" data-route="settings">
+          <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+          <span>Settings</span>
+        </a>
+        <a href="#/about" data-route="about">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/></svg>
+          <span>About</span>
+        </a>
+      </nav>
+
+      <div class="side-card">
+        <div class="side-label">Watching</div>
+        <div class="side-root" id="side-root">-</div>
+        <div class="side-meta"><span class="dot" id="live-dot"></span><span id="live-text">connecting</span></div>
+      </div>
+
+      <div class="side-foot">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>
+          <span id="theme-label">Night</span>
+        </button>
+        <span class="version" id="app-version"></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="titles">
+          <h1 id="page-title">Overview</h1>
+          <p id="page-sub">Visual fingerprints of every picture, grouped by likeness.</p>
+        </div>
+        <div class="top-actions">
+          <div class="scan-chip" id="scan-chip">
+            <span class="scan-text" id="scan-text">Loading</span>
+            <span class="scan-bar"><i id="scan-fill"></i></span>
+          </div>
+          <button class="btn ghost" id="rescan" type="button">
+            <svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M19 4.5V8h-3.5"/></svg>
+            Rescan
+          </button>
+        </div>
+      </header>
+
+      <div class="banner" id="error-banner" hidden></div>
+
+      <section class="page" data-page="overview" id="page-overview"></section>
+
+      <section class="page" data-page="starmap" id="page-starmap">
+        <div class="map-layout">
+          <div class="card map-card">
+            <canvas id="starmap" aria-label="Star map of images pulled together by similarity"></canvas>
+            <div class="map-tools">
+              <button class="chip-btn" id="map-reheat" type="button">Reheat</button>
+              <button class="chip-btn" id="map-fit" type="button">Fit</button>
+              <label class="chip-btn toggle"><input type="checkbox" id="map-labels"> Labels</label>
+              <label class="chip-btn toggle"><input type="checkbox" id="map-faint" checked> Faint links</label>
+            </div>
+            <div class="map-legend">
+              <span><i class="lg keep"></i>keep</span>
+              <span><i class="lg dup"></i>duplicate</span>
+              <span><i class="lg solo"></i>unique</span>
+              <span><i class="lg link"></i>within threshold</span>
+            </div>
+            <div class="empty-overlay" id="map-empty" hidden></div>
+          </div>
+          <aside class="card map-side" id="map-side"></aside>
+        </div>
+      </section>
+
+      <section class="page" data-page="groups" id="page-groups">
+        <div class="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="group-search" type="search" placeholder="Filter by file name or folder" autocomplete="off">
+          </label>
+          <label class="select">Sort
+            <select id="group-sort">
+              <option value="size">Most copies</option>
+              <option value="reclaim">Most reclaimable</option>
+              <option value="spread">Loosest match</option>
+              <option value="tight">Tightest match</option>
+            </select>
+          </label>
+          <span class="toolbar-note" id="group-note"></span>
+        </div>
+        <div id="group-list" class="group-list"></div>
+      </section>
+
+      <section class="page" data-page="compare" id="page-compare">
+        <div class="card picker">
+          <label class="select wide">Image A <select id="cmp-a"></select></label>
+          <button class="btn ghost icon" id="cmp-swap" type="button" aria-label="Swap A and B">
+            <svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>
+          </button>
+          <label class="select wide">Image B <select id="cmp-b"></select></label>
+          <button class="btn" id="cmp-random" type="button">Random twin pair</button>
+        </div>
+        <div id="cmp-body"></div>
+      </section>
+
+      <section class="page" data-page="settings" id="page-settings"></section>
+      <section class="page" data-page="about" id="page-about"></section>
+    </main>
+  </div>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+</body>
+</html>
